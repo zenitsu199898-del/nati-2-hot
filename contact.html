@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character set so browsers display all characters correctly -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the page responsive on mobile phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Short description of this page, shown by search engines -->
+    <meta name="description" content="Contact information for Nati-2-Hot, a Software Engineering student at Bahir Dar University, plus a front-end contact form.">
+
+    <title>Contact | Nati-2-Hot</title>
+
+    <!-- Link to the shared stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="content-page">
+
+    <!-- ===== Header: brand name, navigation, and theme toggle ===== -->
+    <header class="site-header">
+        <!-- Brand name (links back to the Home page) -->
+        <a class="brand" href="index.html" aria-label="Nati-2-Hot - go to the Home page">Nati-2-Hot</a>
+
+        <!-- Navigation menu linking to all 7 pages -->
+        <nav aria-label="Main navigation">
+            <ul class="nav-list">
+                <li><a class="nav-link" href="index.html">Home</a></li>
+                <li><a class="nav-link" href="about.html">About Me</a></li>
+                <li><a class="nav-link" href="education.html">Education</a></li>
+                <li><a class="nav-link" href="skills.html">Skills</a></li>
+                <li><a class="nav-link" href="projects.html">Projects</a></li>
+                <li><a class="nav-link" href="learning-journey.html">Learning Journey</a></li>
+                <li><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Light / dark mode toggle button (logic is in js/theme.js) -->
+        <button id="theme-toggle" type="button">Light Mode</button>
+    </header>
+
+    <!-- ===== Main content of the Contact page ===== -->
+    <main class="content-main">
+
+        <!-- Page heading: eyebrow label + title -->
+        <div class="page-hero">
+            <p class="eyebrow">Contact</p>
+            <h1>Contact Me</h1>
+        </div>
+
+        <!-- Section 1: Get in Touch -->
+        <section class="content-section">
+            <h2>Get in Touch</h2>
+            <p>
+                Thank you for visiting my portfolio website. You can use
+                the contact information below, or fill in the contact form
+                to send me a message.
+            </p>
+        </section>
+
+        <!-- Section 2: Contact Information -->
+        <section class="content-section">
+            <h2>Contact Information</h2>
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:zenitsu199898@gmail.com">zenitsu199898@gmail.com</a>
+            </p>
+            <p>
+                <strong>Phone:</strong>
+                <a href="tel:+251962598295">+251962598295</a>
+            </p>
+            <p>
+                <strong>Location:</strong> Bahir Dar, Ethiopia
+            </p>
+        </section>
+
+        <!-- Section 3: Send Me a Message -->
+        <section class="content-section">
+            <h2>Send Me a Message</h2>
+            <p>
+                Please note that this form is a front-end demonstration
+                only. It does not send messages yet.
+            </p>
+
+            <!-- Simple contact form (front-end only, no server).
+                 The id is used by the small script at the bottom
+                 of this page to find the form. -->
+            <form id="contact-form" action="#" method="post">
+
+                <!-- Full Name field -->
+                <p>
+                    <label for="full-name">Full Name</label><br>
+                    <input type="text" id="full-name" name="full-name" required>
+                </p>
+
+                <!-- Email field -->
+                <p>
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email" required>
+                </p>
+
+                <!-- Subject field -->
+                <p>
+                    <label for="subject">Subject</label><br>
+                    <input type="text" id="subject" name="subject" required>
+                </p>
+
+                <!-- Message field -->
+                <p>
+                    <label for="message">Message</label><br>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </p>
+
+                <!-- Submit button -->
+                <p>
+                    <button type="submit">Send Message</button>
+                </p>
+
+            </form>
+
+            <!-- Status message shown after the form is submitted.
+                 aria-live="polite" tells screen readers to read this
+                 out when its text changes. It starts empty, so nothing
+                 is announced until the visitor submits the form. -->
+            <p id="form-status" role="status" aria-live="polite"></p>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <!-- Brand name and a one-line description -->
+        <p class="footer-brand">Nati-2-Hot</p>
+        <p class="footer-tagline">Personal portfolio of a Software Engineering student at Bahir Dar University.</p>
+
+        <!-- Quick links to the main pages -->
+        <nav aria-label="Footer navigation">
+            <ul class="footer-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="learning-journey.html">Learning Journey</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <p class="footer-copy">&copy; 2026 Nati-2-Hot. Built with HTML5, CSS3, and JavaScript.</p>
+    </footer>
+
+    <!-- Link to the shared JavaScript file -->
+    <script src="js/theme.js"></script>
+
+    <!-- ===== Contact form script (this page only) =====
+         This form has no server behind it, so it cannot really send
+         a message. Instead of reloading the page, we stop the normal
+         submit and show a clear message that nothing was sent. -->
+    <script>
+        // Find the form and the status paragraph on this page
+        const contactForm = document.getElementById("contact-form");
+        const formStatus = document.getElementById("form-status");
+
+        // Listen for the visitor submitting the form
+        contactForm.addEventListener("submit", function (event) {
+            // Stop the browser's normal submit, which would reload
+            // the page and lose what the visitor typed
+            event.preventDefault();
+
+            // Show an honest message. This form does not send email.
+            formStatus.textContent = "Thank you! This is a demonstration form. Your message has not been sent.";
+        });
+    </script>
+
+</body>
+</html>

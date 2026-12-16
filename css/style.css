@@ -1,0 +1,1280 @@
+/* ============================================================
+   Nati-2-Hot - css/style.css
+   Shared stylesheet for all 7 pages:
+   index, about, education, skills, projects,
+   learning-journey, and contact.
+
+   Plain CSS3 only - no frameworks, libraries, web fonts,
+   or inline styles anywhere in the HTML.
+
+   Design: minimal professional portfolio, one teal accent.
+   - Dark mode (default): warm near-black background #16150F,
+     surface #201E18, text #EDEAE3, teal accent #2DD4BF.
+   - Light mode: body.light-mode (added by js/theme.js)
+     overrides the same CSS variables with light colours:
+     background #F7F6F3, surface #FFFFFF, text #1F2933,
+     deep teal accent #0F766E.
+   - Both palettes are defined in section 1 below.
+   - The redesigned Home page (index.html) uses its own
+     classes (.hero-section, .code-window, .tech-chip, ...).
+     The other six pages use plain semantic elements
+     (header, nav, main, section, form, footer), so most
+     rules below target the element names and still apply.
+   ============================================================ */
+
+
+/* ============================================================
+   1. CSS VARIABLES (colour palette for both themes)
+   --- Dark mode is the default (:root) ---
+   --- body.light-mode overrides the same names for light ---
+
+   The palette is one accent colour (teal) plus neutral greys.
+   Every variable below is still used somewhere in this file, so
+   none of them were deleted - only their colours were changed.
+   ============================================================ */
+:root {
+    --background: #16150F;          /* page background (warm near-black) */
+    --surface: #201E18;             /* header, cards, footer */
+    --surface-hover: #2A2721;       /* surface colour on card hover */
+    --border: #332F27;              /* subtle borders on the dark background */
+    --text: #EDEAE3;                /* main text colour */
+    --text-muted: #A8A399;          /* softer text for paragraphs */
+    --accent: #2DD4BF;              /* primary teal (brighter for dark mode) */
+    --accent-hover: #5EEAD4;        /* lighter teal for hover */
+    --accent-2: #2DD4BF;            /* secondary accent: same teal, one accent only */
+    --input-background: #1A1914;    /* form field background */
+
+    /* Text colour placed on top of accent backgrounds */
+    --on-accent: #0B0A07;
+
+    /* Layout sizes, used by the header, the main content and the
+       footer so that all three line up on wide screens.
+       --content-width: the widest the page content ever gets.
+       --page-gutter:   the side padding on small screens.
+       --space-section: the gap between one section and the next. */
+    --content-width: 900px;
+    --page-gutter: 1.25rem;
+    --space-section: 1.5rem;
+
+    /* Code editor window colours.
+       The editor stays dark even in light mode,
+       like a real code editor would. */
+    --code-background: #16150F;
+    --code-bar: #201E18;
+    --token-tag: #2DD4BF;           /* teal: HTML tags */
+    --token-attr: #5EEAD4;          /* light teal: attribute names */
+    --token-string: #D6D1C6;        /* warm grey: strings */
+    --token-text: #EDEAE3;          /* plain text inside the code */
+}
+
+/* Light mode: same variable names, matching light colours.
+   js/theme.js adds the .light-mode class to <body>.
+   The light palette uses the deeper teal so it stays readable
+   on white (about 5.5:1 for text on the teal fill). */
+body.light-mode {
+    --background: #F7F6F3;          /* warm off-white page background */
+    --surface: #FFFFFF;             /* white cards and header */
+    --surface-hover: #F5F4F0;       /* slightly lighter than the background */
+    --border: #E5E3DE;              /* light warm grey borders */
+    --text: #1F2933;                /* near-black text */
+    --text-muted: #667085;          /* readable muted grey on white */
+    --accent: #0F766E;              /* deep teal */
+    --accent-hover: #115E59;        /* darker teal on hover */
+    --accent-2: #0F766E;            /* secondary accent: same teal, one accent only */
+    --input-background: #FFFFFF;
+
+    --on-accent: #FFFFFF;
+
+    /* Code token colours stay bright because the
+       editor window itself stays dark in light mode. */
+    --code-background: #16150F;
+    --code-bar: #201E18;
+    --token-tag: #2DD4BF;
+    --token-attr: #5EEAD4;
+    --token-string: #D6D1C6;
+    --token-text: #EDEAE3;
+}
+
+
+/* ============================================================
+   2. SIMPLE RESET + BASE PAGE SETUP
+   ============================================================ */
+* {
+    box-sizing: border-box;  /* padding/borders count inside width */
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* smooth scrolling for anchor links */
+}
+
+body {
+    /* A system font stack: the browser uses a font that is
+       already installed on the visitor's computer, so no font
+       file is ever downloaded. system-ui picks the operating
+       system's own interface font (Segoe UI on Windows,
+       San Francisco on macOS, Ubuntu or Cantarell on Linux);
+       the remaining names are fallbacks for older systems. */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+
+    font-size: 1rem;       /* 16px base size, set once here */
+    line-height: 1.65;     /* comfortable reading line spacing */
+    background-color: var(--background);
+    color: var(--text);
+
+    /* Flex column pushes the footer to the bottom of short pages */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    /* Smooth colour change when the theme toggle is clicked */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================================
+   3. KEYBOARD FOCUS (visible focus states for accessibility)
+   A clear outline appears when tabbing through links,
+   buttons, and form fields with the keyboard.
+   ============================================================ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+
+/* ============================================================
+   4. HEADER (shared by all 7 pages)
+   Flat sticky bar: solid surface colour and a thin border.
+   Works for <header class="site-header"> (Home) and the
+   plain <header> used by the other six pages.
+   ============================================================ */
+header,
+.site-header {
+    background-color: var(--surface);
+
+    /* Thin divider instead of a heavy coloured bar */
+    border-bottom: 1px solid var(--border);
+
+    /* Stick to the top of the viewport while scrolling */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    /* Brand | navigation | toggle button in one row,
+       wrapping onto extra lines on narrow screens.
+
+       The side padding keeps the brand lined up with the
+       cards below it:
+       - --page-gutter is the normal side gutter, the same one
+         the main content column uses;
+       - max(0px, (100% - --content-width) / 2) adds the empty
+         space that appears either side of the 900px column on
+         a wide window, and is 0 on a narrow window.
+       So on a small screen the header padding is just the
+       gutter, and on a big screen it grows until the brand
+       sits exactly above the left edge of the cards. */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 0.8rem
+             calc(var(--page-gutter) + max(0px, (100% - var(--content-width)) / 2));
+
+    transition: background-color 0.3s ease;
+}
+
+/* Header layout inside the 900px column:
+   the brand, the seven navigation links and the theme toggle
+   are simply too wide to sit on one line in 900px (they need
+   about 1000px), so the header deliberately uses two rows -
+       row 1:  brand ................ theme toggle
+       row 2:  the seven navigation links, centred
+   `order` swaps the toggle in front of the link list so the
+   toggle stays up on the brand's row instead of being pushed
+   down on its own. flex-basis: 100% then forces the link list
+   onto a second, full-width row.
+   This is a stable layout, not accidental wrapping, so the
+   header looks the same on every page and every desktop size. */
+.brand {
+    order: 0;
+}
+
+#theme-toggle {
+    order: 1;
+}
+
+header nav {
+    order: 2;
+    flex: 1 1 100%;
+}
+
+/* Brand name (.brand): <a> on Home, <p> on the other pages.
+   The small rotated square (a "diamond") before the text is
+   the CSS-only logo mark (::before). */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+    color: var(--text);
+    text-decoration: none; /* the Home brand is a link */
+    white-space: nowrap;
+}
+
+.brand::before {
+    content: "";
+    width: 0.68em;
+    height: 0.68em;
+    margin-right: 0.6em;
+    border-radius: 3px;
+    background-color: var(--accent);
+    transform: rotate(45deg); /* square turned into a diamond */
+    flex-shrink: 0;
+}
+
+/* Navigation list: <ul class="nav-list"> on Home,
+   a plain <ul> inside <nav> on the other pages. */
+nav ul,
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;         /* links wrap, never hidden */
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+/* On wide screens the navigation row fills the header width,
+   so centring the <ul> puts the seven links in the middle of
+   the page, under the brand. */
+header nav {
+    display: flex;
+    justify-content: center;
+}
+
+/* Navigation links.
+   0.95rem (about 15px) is slightly smaller than body text,
+   which keeps the seven links tidy in the header, while
+   weight 600 keeps them clearly clickable without looking
+   as heavy as a heading. */
+nav a,
+.nav-link {
+    display: inline-block;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Navigation hover effect */
+nav a:hover,
+.nav-link:hover {
+    background-color: var(--surface-hover);
+    color: var(--text);
+}
+
+/* Active page indicator: the link with aria-current="page"
+   (currently set on the Home link in index.html). */
+nav a[aria-current="page"],
+.nav-link[aria-current="page"] {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+
+/* ============================================================
+   5. BUTTONS
+   - #theme-toggle: header toggle button (all 7 pages)
+   - form submit button: Contact page
+   - .btn links: hero buttons (Home) and CTA button
+   ============================================================ */
+button {
+    /* font-family: inherit makes the button use the same system
+       font stack as the rest of the page (buttons do not inherit
+       fonts automatically in every browser). */
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    color: var(--on-accent);
+    background-color: var(--accent);
+    border: 2px solid transparent;
+    border-radius: 0.6rem;
+    padding: 0.6rem 1.2rem;
+    transition: background-color 0.25s ease, color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+/* Hover only changes the colour - nothing moves */
+button:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Theme toggle: outline style in the accent colour.
+   It changes text ("Light Mode" / "Dark Mode") via theme.js. */
+#theme-toggle {
+    background-color: transparent;
+    background-image: none;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;        /* pill shape */
+    padding: 0.45rem 1.05rem;
+    white-space: nowrap;         /* keep the label on one line */
+}
+
+#theme-toggle:hover {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Button-style links (hero + contact CTA on the Home page).
+   Same size, weight and line-height as the <button> rule
+   above, so a link-button and a real button look identical. */
+.btn {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 0.6rem;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: background-color 0.25s ease, color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+/* Primary button: filled accent colour */
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Secondary button: transparent with an accent outline */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+
+/* ============================================================
+   6. MAIN CONTENT + TYPOGRAPHY (shared by all pages)
+   All 7 pages use ONE centred content column, at most
+   --content-width (900px) wide. The header (section 4) and
+   the footer (section 12) use the same column width, so the
+   brand, the cards and the footer links all line up.
+   ============================================================ */
+main,
+.home-main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 2rem var(--page-gutter) 3rem;
+}
+
+/* ---- Heading hierarchy ----------------------------------
+   Three clear levels, each noticeably smaller than the one
+   above it, so the eye can tell a page title from a section
+   title from a card title at a glance:
+
+       h1  2.4rem   page title        (one per page)
+       h2  1.5rem   section title
+       h3  1.15rem  card / sub-title
+
+   Headings are slightly tighter than body text (line-height
+   below 1.65) because large letters need less space between
+   lines. They shrink at the tablet and phone widths further
+   down in section 14, so nothing wraps awkwardly. */
+
+/* Main page heading: <h1> on the six content pages.
+   (The hero uses its own larger heading style below.) */
+h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+}
+
+/* Section headings: <h2> */
+h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--border);
+}
+
+/* Sub-headings inside cards: <h3> (featured project on Home) */
+h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+}
+
+/* Paragraph text.
+   line-height 1.7 is repeated here on purpose: it is the one
+   value a reader notices most, so it is easy to find and easy
+   to explain without hunting through the body rule. */
+p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+strong {
+    color: var(--text);
+}
+
+/* Ordinary text links inside main content */
+main a {
+    color: var(--accent-2);
+}
+
+/* Content lists (Skills page uses plain <ul>/<li> in <main>) */
+main ul {
+    margin: 0 0 1rem 1.4rem;
+    color: var(--text-muted);
+}
+
+main li {
+    margin-bottom: 0.4rem;
+}
+
+main li::marker {
+    color: var(--accent-2);
+}
+
+
+/* ============================================================
+   7. SECTION CARDS (shared by the six content pages,
+   and the preview sections on Home)
+   ============================================================ */
+section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    padding: 1.75rem;
+    margin-bottom: var(--space-section);
+    transition: background-color 0.3s ease, border-color 0.25s ease;
+}
+
+/* Card hover: only the colours change (interactive-feeling cards
+   only; the special Home sections below opt out of this). */
+section:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+/* Reading comfort: a paragraph inside a card does not stretch
+   across the full 900px column. At that width a line would be
+   about 110 characters long, which is tiring to read. 68ch
+   keeps lines at roughly 80 characters, the usual comfortable
+   measure. The card itself still spans the full column, so the
+   cards stay lined up with the header and the footer.
+   (.hero-intro and .cta-section p set their own smaller
+   max-width and are unaffected by this rule.) */
+section p {
+    max-width: 68ch;
+}
+
+
+/* ============================================================
+   8. HOME PAGE - HERO (two columns)
+   .hero-section overrides the normal section card style:
+   transparent background, no border.
+   ============================================================ */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr; /* text slightly wider */
+    align-items: center;
+    gap: 2.5rem;
+    background-color: transparent;
+    border: none;
+    padding: 1rem 0 0;
+    margin-bottom: calc(var(--space-section) * 2);
+}
+
+/* The hero itself should not change colour on hover like a card */
+.hero-section:hover {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* Left column */
+.hero-text {
+    min-width: 0; /* lets the grid column shrink safely */
+}
+
+/* Small pill label above the heading (eyebrow text).
+   Uppercase needs extra letter-spacing to stay readable;
+   0.12em is enough without looking stretched. */
+.eyebrow {
+    display: inline-block;
+    color: var(--accent-2);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+}
+
+/* Large hero heading; clamp() grows it smoothly between
+   a mobile size and a desktop size. Left-aligned, unlike
+   the centred <h1> on the other pages.
+   The top size is 3.2rem because the text column is now
+   about half of a 900px page: a bigger heading than this
+   would wrap awkwardly instead of reading as one statement. */
+.hero-text h1 {
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    line-height: 1.12;
+    text-align: left;
+    margin-bottom: 1.1rem;
+}
+
+/* The name "Nati", shown in the accent colour */
+.highlight {
+    color: var(--accent);
+}
+
+/* Short introduction paragraph under the heading.
+   1.08rem (about 17px) is a little larger than body text so
+   the first thing a visitor reads is comfortable, but it is
+   not a heading. */
+.hero-intro {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    max-width: 34rem;
+    margin-bottom: 0;
+}
+
+/* Row holding the two hero buttons */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.6rem;
+}
+
+
+/* ============================================================
+   9. HOME PAGE - CODE EDITOR WINDOW (decorative)
+   .code-window is the right hero column: a fake editor
+   with a top bar, three dots, a file name, and code lines
+   whose <span> tokens are coloured per syntax role.
+   ============================================================ */
+.code-window {
+    background-color: var(--code-background);
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    overflow: hidden;
+
+    /* min-width: 0 lets this grid column shrink below the
+       width of the longest code line. The long lines then
+       scroll sideways inside .code-body instead of pushing
+       the whole page wider than the screen. */
+    min-width: 0;
+}
+
+/* Editor top bar */
+.code-window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--code-bar);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+}
+
+/* The three small dots in the top bar.
+   Colours come from the site palette (teal, teal, muted). */
+.code-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.code-dot-1 { background-color: var(--accent); }
+.code-dot-2 { background-color: var(--accent-2); }
+.code-dot-3 { background-color: var(--text-muted); }
+
+/* File name shown in the top bar.
+   The monospace stack lists the system's own monospace font
+   first (Consolas on Windows, Menlo on macOS), then falls
+   back to Courier New. No font file is downloaded. */
+.code-title {
+    margin-left: 0.5rem;
+    color: var(--text-muted);
+    font-family: ui-monospace, Consolas, Menlo, "Courier New", monospace;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+/* The code itself. A system monospace stack, the same one
+   the file name in the top bar uses, so the whole window
+   reads as one piece. No font file is downloaded.
+   1.75 line-height gives code lines room to breathe, and
+   0.98rem is a little smaller than body text so the sample
+   code reads as decoration, not as page paragraphs. */
+.code-body {
+    padding: 1.4rem 1.5rem;
+    font-family: ui-monospace, Consolas, Menlo, "Courier New", Courier, monospace;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--token-text);
+    overflow-x: auto; /* scroll sideways instead of breaking layout */
+}
+
+/* Each line of sample code is a block-level span */
+.code-line {
+    display: block;
+    white-space: pre;
+}
+
+/* Syntax colours */
+.token-tag    { color: var(--token-tag); }    /* <section>, <h1>, ... */
+.token-attr   { color: var(--token-attr); }   /* class= */
+.token-string { color: var(--token-string); } /* "hero" */
+.token-text   { color: var(--token-text); }   /* visible page text */
+
+
+/* ============================================================
+   10. HOME PAGE - TECHNOLOGY STRIP, SECTIONS, PROJECT CARD
+   ============================================================ */
+
+/* Technology strip: no card background, centred label + chips.
+   It overrides the plain <section> card style. */
+.tech-strip {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: calc(var(--space-section) * 2);
+    text-align: center;
+}
+
+.tech-strip:hover {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* Small centred label above the chips.
+   Overrides the bordered <h2> style.
+   It is an <h2> in the HTML, so it keeps the heading's
+   weight but drops to small uppercase label size. */
+.section-label {
+    border-bottom: none;
+    padding-bottom: 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+}
+
+/* Row of technology chips (rounded pills) */
+.tech-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    margin: 0; /* overrides the indented content-list style */
+}
+
+.tech-chip {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0.5rem 1.15rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 0; /* overrides the content-list spacing */
+    transition: border-color 0.25s ease, color 0.25s ease,
+                background-color 0.25s ease;
+}
+
+.tech-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--surface-hover);
+}
+
+/* Note: the Home preview sections (.home-section) and the
+   featured-project section do not need their own padding or
+   margin. They are plain <section> elements, so the shared
+   card rule in section 7 already gives every one of them the
+   same inner spacing and the same gap to the next block. */
+
+/* "Learn more..." style links at the end of preview sections */
+.section-link {
+    display: inline-block;
+    color: var(--accent-2);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.section-link::after {
+    content: " →"; /* arrow hint that the link goes elsewhere */
+}
+
+.section-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Featured project: the section itself is transparent so the
+   project card inside it can be the visual star.
+   It still keeps the normal gap below, from section 7. */
+.featured-project {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.featured-project:hover {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* The featured project card: flat surface with a thin border.
+   Its inner spacing matches the other cards on the site. */
+.project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    padding: 1.75rem;
+    transition: border-color 0.25s ease, background-color 0.3s ease;
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+    background-color: var(--surface-hover);
+}
+
+/* Small technology tags inside the project card */
+.project-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0 0 1.2rem 0; /* overrides the indented list style */
+}
+
+.project-tags li {
+    margin-bottom: 0;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--accent-2);
+    background-color: var(--input-background);
+}
+
+
+/* ============================================================
+   11. HOME PAGE - CONTACT CALL-TO-ACTION
+   Flat card that overrides the plain section card.
+   ============================================================ */
+.cta-section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    text-align: center;
+    padding: 2.5rem 1.75rem;
+    margin-bottom: 0;
+}
+
+.cta-section:hover {
+    background-color: var(--surface);
+    border-color: var(--accent);
+}
+
+/* Accent heading on the flat card (overrides h2 style).
+   It is a little larger than a normal section heading
+   because this card is the page's main call to action, but
+   it stays clearly below the 2.4rem page title. */
+.cta-section h2 {
+    color: var(--accent);
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: 1.75rem;
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+}
+
+.cta-section p {
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 1.6rem;
+}
+
+/* The button inside the call-to-action: the normal accent button */
+.cta-section .btn-primary {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+}
+
+.cta-section .btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-accent);
+}
+
+
+/* ============================================================
+   12. FOOTER (shared)
+   Plain <footer> on six pages; richer .site-footer on Home.
+   ============================================================ */
+footer,
+.site-footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+
+    /* Same trick as the header (see section 4): the side
+       padding is the normal gutter PLUS the empty space either
+       side of the 900px column, so the footer text lines up
+       with the cards above it on a wide screen and keeps a
+       normal gutter on a small one. */
+    padding: 1.6rem
+             calc(var(--page-gutter) + max(0px, (100% - var(--content-width)) / 2))
+             1.4rem;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Footer paragraph text */
+footer p {
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+/* Footer brand name (a <p> on all seven pages) */
+.footer-brand {
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
+}
+
+.footer-tagline {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.footer-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.4rem;
+    margin-bottom: 1rem;
+}
+
+/* Footer links (the generic nav rules above also apply;
+   these keep the footer links muted until hovered, and a
+   little smaller than the header links because the footer is
+   secondary information). */
+.site-footer nav a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 0.25rem 0.4rem;
+}
+
+.site-footer nav a:hover {
+    background-color: transparent;
+    color: var(--accent-2);
+}
+
+/* Copyright line: the smallest text on the page, but still
+   at 0.85rem (about 13.6px) so it stays readable. */
+.footer-copy {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   13. CONTACT FORM (contact.html only)
+   Fields: Full Name, Email, Subject (input) and
+   Message (textarea), each with a <label>, plus a
+   submit <button type="submit">.
+   ============================================================ */
+form {
+    max-width: 560px;
+    margin-top: 1rem;
+}
+
+label {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+}
+
+/* Form fields: font-family: inherit makes them use the same
+   system font stack as the page, and font-size: 1rem (16px)
+   is deliberate - some phone browsers zoom the whole page in
+   when a field is tapped if its text is smaller than 16px. */
+input,
+textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--input-background);
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    padding: 0.65rem 0.8rem;
+    transition: border-color 0.25s ease, background-color 0.3s ease;
+}
+
+input:hover,
+textarea:hover {
+    border-color: var(--accent);
+}
+
+/* Highlight the field currently being filled in with a
+   solid outline instead of a glow shadow. */
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Full-width submit button */
+form button {
+    width: 100%;
+    padding: 0.75rem 1.2rem;
+}
+
+
+/* ============================================================
+   14. RESPONSIVE DESIGN
+   Desktop first (above), then tablet, then mobile.
+   Navigation links always stay visible - they wrap onto
+   extra lines instead of being hidden behind a menu button.
+   ============================================================ */
+
+/* --- Tablet and smaller (max-width: 900px) --- */
+@media (max-width: 900px) {
+
+    /* The hero becomes a single centred column, so the code
+       window sits neatly under the text instead of beside it. */
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+        padding: 0;
+        margin-bottom: calc(var(--space-section) * 2);
+    }
+
+    .hero-text h1 {
+        text-align: center;
+    }
+
+    .hero-intro {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* Code window keeps a sensible width, centred */
+    .code-window {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        text-align: left;
+    }
+}
+
+/* --- Tablet / small screens (max-width: 768px) --- */
+@media (max-width: 768px) {
+
+    /* Centre the wrapped header items */
+    header,
+    .site-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* Keep the two-row header from section 4 on tablets too
+       (brand + toggle, then the links), just centred. It is
+       narrower than a desktop window, so the link row wraps
+       onto two lines when it has to. */
+    .site-header,
+    header {
+        justify-content: center;
+    }
+
+    /* Headings step down one size on tablets, keeping the
+       same three-level hierarchy: 2rem > 1.3rem > 1.1rem. */
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    .cta-section h2 {
+        font-size: 1.75rem;
+    }
+
+    /* One rule shrinks every card on the site, including the
+       content pages and the Home preview cards. */
+    section,
+    .project-card {
+        padding: 1.4rem;
+    }
+
+    .cta-section {
+        padding: 2.25rem 1.4rem;
+    }
+
+    /* Heading block at the top of the six content pages */
+    .page-hero {
+        margin-bottom: var(--space-section);
+    }
+}
+
+/* --- Mobile phones (max-width: 480px) --- */
+@media (max-width: 480px) {
+
+    /* A slightly smaller side gutter on phones. Changing the
+       variable once keeps the header, the content and the
+       footer perfectly lined up, because they all read it. */
+    :root {
+        --page-gutter: 1rem;
+    }
+
+    /* Stack the header: brand, then nav links, then toggle.
+       All seven links stay visible by wrapping.
+       The `order` values from the desktop two-row layout
+       (section 4) are reset here, so the toggle returns to
+       the bottom of the stack on a phone, where it belongs. */
+    header,
+    .site-header {
+        flex-direction: column;
+        padding: 0.9rem var(--page-gutter);
+    }
+
+    .brand,
+    header nav,
+    #theme-toggle {
+        order: 0;
+        flex: 0 1 auto;
+    }
+
+    nav ul,
+    .nav-list {
+        gap: 0.25rem;
+    }
+
+    nav a,
+    .nav-link {
+        padding: 0.45rem 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    main,
+    .home-main {
+        padding: 1.5rem var(--page-gutter) 2.5rem;
+    }
+
+    /* Phones: the page title is still clearly the largest
+       text on the page, and the hero heading follows its own
+       clamp() rule from section 8. */
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    /* Hero buttons become full-width and stack vertically */
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        text-align: center;
+    }
+
+    /* Slightly smaller code so it fits narrow screens.
+       0.78rem is chosen so that even the longest line of
+       sample code fits inside the window on a 320px phone,
+       which is the narrowest screen the site supports. On a
+       very long line the window can still scroll sideways
+       instead of breaking the page layout. */
+    .code-body {
+        font-size: 0.78rem;
+        padding: 1rem 0.9rem;
+    }
+
+    section,
+    .project-card {
+        padding: 1.25rem;
+    }
+
+    .cta-section {
+        padding: 2rem 1.25rem;
+    }
+
+    .cta-section h2 {
+        font-size: 1.6rem;
+    }
+
+    /* Slightly smaller intro text on the content pages */
+    .page-intro {
+        font-size: 1rem;
+    }
+}
+
+
+/* ============================================================
+   15. REDUCED MOTION
+   The design has no animations or movement left, but this
+   block stays as a safety net: it also turns off smooth
+   scrolling and any colour transitions for visitors who
+   prefer less motion.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ============================================================
+   16. CONTENT PAGES (about, education, skills, projects,
+   learning-journey, contact)
+
+   These rules only apply to the six content pages, because
+   their <body> has class="content-page" and their markup
+   uses .page-hero, .page-intro, .content-main, and
+   .content-section. The Home page (index.html) uses none
+   of those classes, so its design is completely unchanged.
+
+   The headers and footers on the content pages reuse the
+   same classes as Home (.site-header, .brand, .nav-list,
+   .nav-link, .site-footer, .footer-*), so they are styled
+   by the shared rules in sections 4, 6 and 12 above and
+   match the Home page exactly.
+
+   There is no width override here: .content-main is a plain
+   <main>, so it already gets the shared 900px centred
+   column and padding from section 6. The tablet and mobile
+   spacing for these pages lives in section 14 with all the
+   other responsive rules, so there is only one set of
+   breakpoints in the file.
+   ============================================================ */
+
+/* Page heading block at the top of each content page:
+   a small pill label (.eyebrow, defined for Home above)
+   followed by the centred page title. */
+.page-hero {
+    text-align: center;
+    margin-bottom: var(--space-section);
+}
+
+.page-hero .eyebrow {
+    margin-bottom: 1rem;
+}
+
+/* The title inside the page heading block is the same <h1>
+   as everywhere else; it only sits a little closer to the
+   eyebrow label above it than a normal heading would. */
+.page-hero h1 {
+    margin-bottom: 0.75rem;
+}
+
+/* Optional short introduction under the title
+   (currently used on the Skills page).
+   Same size and line-height as .hero-intro, so the first
+   paragraph of every page reads at the same comfortable
+   size. 42rem (about 672px) keeps the line length sensible
+   even though the column is 900px wide. */
+.page-intro {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+}
+
+/* Last card on a page does not need extra space below it */
+.content-page .content-section:last-of-type {
+    margin-bottom: 0;
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character set so browsers display all characters correctly -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the page responsive on mobile phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Short description of this page, shown by search engines -->
+    <meta name="description" content="Nati-2-Hot is the personal portfolio website of Nati, a Software Engineering student at Bahir Dar University. It presents his education, skills, projects, and learning journey.">
+
+    <title>Home | Nati-2-Hot</title>
+
+    <!-- Link to the shared stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== Header: brand name, navigation, and theme toggle ===== -->
+    <header class="site-header">
+        <!-- Brand name (links back to the Home page) -->
+        <a class="brand" href="index.html" aria-label="Nati-2-Hot - go to the Home page">Nati-2-Hot</a>
+
+        <!-- Navigation menu linking to all 7 pages -->
+        <nav aria-label="Main navigation">
+            <ul class="nav-list">
+                <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+                <li><a class="nav-link" href="about.html">About Me</a></li>
+                <li><a class="nav-link" href="education.html">Education</a></li>
+                <li><a class="nav-link" href="skills.html">Skills</a></li>
+                <li><a class="nav-link" href="projects.html">Projects</a></li>
+                <li><a class="nav-link" href="learning-journey.html">Learning Journey</a></li>
+                <li><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Light / dark mode toggle button (logic is in js/theme.js) -->
+        <button id="theme-toggle" type="button">Light Mode</button>
+    </header>
+
+    <!-- ===== Main content of the Home page ===== -->
+    <main class="home-main">
+
+        <!-- ===== Hero section: introduction + decorative code window ===== -->
+        <section class="hero-section" aria-labelledby="hero-heading">
+
+            <!-- Left column: eyebrow, heading, introduction, and buttons -->
+            <div class="hero-text">
+                <p class="eyebrow">Software Engineering Student</p>
+
+                <h1 id="hero-heading">Hello, I'm <span class="highlight">Nati</span>.</h1>
+
+                <p class="hero-intro">
+                    I am a Software Engineering student at Bahir Dar
+                    University. I am learning programming and web
+                    development, and this website is my personal portfolio,
+                    where I present my education, skills, projects, and
+                    learning journey.
+                </p>
+
+                <!-- Main call-to-action buttons -->
+                <div class="hero-buttons">
+                    <a class="btn btn-primary" href="projects.html">View My Projects</a>
+                    <a class="btn btn-secondary" href="about.html">About Me</a>
+                </div>
+            </div>
+
+            <!-- Right column: decorative code-editor window.
+                 It is only decoration, so screen readers skip it
+                 with aria-hidden="true". No image is needed.
+                 The angle brackets are written as &lt; and &gt;
+                 so the browser displays them as text, not tags. -->
+            <div class="code-window" aria-hidden="true">
+                <!-- Top bar of the editor window, with three dots -->
+                <div class="code-window-bar">
+                    <span class="code-dot code-dot-1"></span>
+                    <span class="code-dot code-dot-2"></span>
+                    <span class="code-dot code-dot-3"></span>
+                    <span class="code-title">index.html</span>
+                </div>
+
+                <!-- Sample code shown inside the window -->
+                <pre class="code-body"><code><span class="code-line"><span class="token-tag">&lt;section</span> <span class="token-attr">class</span>=<span class="token-string">"hero"</span><span class="token-tag">&gt;</span></span><span class="code-line">  <span class="token-tag">&lt;h1&gt;</span><span class="token-text">Hello, I'm Nati</span><span class="token-tag">&lt;/h1&gt;</span></span><span class="code-line">  <span class="token-tag">&lt;p&gt;</span><span class="token-text">Software Engineering Student</span><span class="token-tag">&lt;/p&gt;</span></span><span class="code-line"><span class="token-tag">&lt;/section&gt;</span></span></code></pre>
+            </div>
+
+        </section>
+
+        <!-- ===== Technology strip: technologies I am learning ===== -->
+        <section class="tech-strip" aria-labelledby="tech-heading">
+            <h2 id="tech-heading" class="section-label">Technologies I Am Learning</h2>
+            <ul class="tech-list">
+                <li class="tech-chip">HTML</li>
+                <li class="tech-chip">CSS</li>
+                <li class="tech-chip">JavaScript</li>
+                <li class="tech-chip">C++</li>
+                <li class="tech-chip">Java</li>
+                <li class="tech-chip">Python</li>
+            </ul>
+        </section>
+
+        <!-- ===== About preview: short introduction with a link ===== -->
+        <section class="home-section about-preview" aria-labelledby="about-preview-heading">
+            <h2 id="about-preview-heading">About Me</h2>
+            <p>
+                I am Nati, a Software Engineering student at Bahir Dar
+                University. I created this personal portfolio website as
+                part of my Web Development Programming (WDP) assignment,
+                and I use it to introduce myself and share my studies.
+            </p>
+            <a class="section-link" href="about.html">Learn more about me</a>
+        </section>
+
+        <!-- ===== Featured project: this portfolio website itself ===== -->
+        <section class="home-section featured-project" aria-labelledby="featured-project-heading">
+            <h2 id="featured-project-heading">Featured Project</h2>
+
+            <article class="project-card">
+                <h3>Nati-2-Hot — Personal Portfolio Website</h3>
+                <p>
+                    This website is my current project, which I am building
+                    as part of my Web Development Programming (WDP)
+                    assignment at Bahir Dar University. It has seven pages
+                    and is built using HTML5, CSS3, and vanilla JavaScript,
+                    with a dark/light mode toggle that works across all
+                    pages.
+                </p>
+
+                <!-- Technologies used in this website -->
+                <ul class="project-tags">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                </ul>
+
+                <a class="section-link" href="projects.html">View project details</a>
+            </article>
+        </section>
+
+        <!-- ===== Skills preview: areas I am learning, with a link ===== -->
+        <section class="home-section skills-preview" aria-labelledby="skills-preview-heading">
+            <h2 id="skills-preview-heading">Skills I Am Learning</h2>
+            <p>
+                As a Software Engineering student, I am studying web
+                development with HTML, CSS, and JavaScript, as well as
+                programming languages including C++, Java, and Python. I
+                am still developing these skills through my university
+                coursework and practice.
+            </p>
+            <a class="section-link" href="skills.html">See all my skills</a>
+        </section>
+
+        <!-- ===== Contact call-to-action ===== -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <h2 id="cta-heading">Contact Me</h2>
+            <p>
+                Thank you for visiting my portfolio website. If you would
+                like to get in touch, please visit the Contact page.
+            </p>
+            <a class="btn btn-primary" href="contact.html">Go to Contact Page</a>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <!-- Brand name and a one-line description -->
+        <p class="footer-brand">Nati-2-Hot</p>
+        <p class="footer-tagline">Personal portfolio of a Software Engineering student at Bahir Dar University.</p>
+
+        <!-- Quick links to the main pages -->
+        <nav aria-label="Footer navigation">
+            <ul class="footer-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="learning-journey.html">Learning Journey</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <p class="footer-copy">&copy; 2026 Nati-2-Hot. Built with HTML5, CSS3, and JavaScript.</p>
+    </footer>
+
+    <!-- Link to the shared JavaScript file -->
+    <script src="js/theme.js"></script>
+
+</body>
+</html>
